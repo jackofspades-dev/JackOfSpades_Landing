@@ -1,0 +1,201 @@
+/* Jack of Spades — the game's Mono look (D20): one ink on paper, white tiles, and colour only where a player
+   would have it. Unbounded for titles, Manrope for reading, as in the game (D22). */
+
+/* Both fonts are served from this site (SIL OFL 1.1, licences in fonts/), so pages load nothing from elsewhere. */
+@font-face { font-family: "Unbounded"; src: url("fonts/Unbounded.woff") format("woff"); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("fonts/Manrope.woff") format("woff"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --paper: #F1EFEA;
+  --tile: #FFFFFF;
+  --line: #E0DDD5;
+  --ink: #151515;
+  --ink-soft: #5E5B54;
+  --vermilion: #E8431F;
+  --cobalt: #2A4FD6;
+  --title: "Unbounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --text: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--text);
+  font-weight: 500;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -3rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--ink);
+  color: var(--tile);
+  border-radius: 8px;
+  z-index: 10;
+}
+.skip:focus { top: 0.75rem; }
+
+.page {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 16px 3rem;
+}
+
+/* Header and footer */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding: 1.25rem 0 1rem;
+  border-bottom: 2px solid var(--ink);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--title);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand svg { width: 2.1rem; height: 2.1rem; flex: none; }
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-nav a[aria-current="page"] { text-decoration: none; font-weight: 700; }
+
+/* The language switch: an outline pill, as the game's secondary buttons. */
+.site-nav a.lang {
+  display: inline-block;
+  padding: 0.2rem 0.75rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+.site-nav a.lang:hover { background: var(--ink); color: var(--tile); }
+
+.site-footer {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--ink);
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+.site-footer p { margin: 0.25rem 0; }
+
+/* Text */
+h1, h2, h3 {
+  font-family: var(--title);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  /* Russian has long words ("конфиденциальности") that Unbounded sets wide: hyphenate, and break if need be. */
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+h1 { font-size: clamp(1.6rem, 7vw, 2.75rem); font-weight: 700; margin: 2rem 0 0.75rem; }
+h2 { font-size: clamp(1.25rem, 4.2vw, 1.5rem); margin: 2.5rem 0 0.9rem; }
+/* Under each heading, a finished line: a short bar in the first opponent's vermilion. */
+h2::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 6px;
+  margin-top: 0.55rem;
+  border-radius: 3px;
+  background: var(--vermilion);
+}
+h3 { font-size: 1.0625rem; margin: 1.75rem 0 0.35rem; }
+
+p, ul, ol { margin: 0 0 1rem; }
+ul, ol { padding-left: 1.25rem; }
+li { margin-bottom: 0.35rem; }
+li::marker { color: var(--ink); }
+strong { font-weight: 700; }
+
+a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--cobalt);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+a:hover { color: var(--cobalt); }
+a:focus-visible, .skip:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.lead { font-size: 1.1875rem; }
+.muted { color: var(--ink-soft); }
+.date { color: var(--ink-soft); font-weight: 600; margin-top: -0.25rem; }
+
+/* A white tile with an ink edge, like a card on the table. */
+.card {
+  margin: 1.5rem 0;
+  padding: 1.25rem 1.25rem 0.5rem;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  background: var(--tile);
+}
+.card h2 { margin-top: 0.25rem; }
+
+/* The feature graphic on the home page. */
+.hero {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0.5rem 0 1.5rem;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  background: var(--paper);
+}
+
+/* Contents list on the policy page */
+.toc ol { columns: 2 14rem; column-gap: 2rem; padding-left: 1.5rem; }
+.toc li { break-inside: avoid; }
+
+/* Partner list */
+.partners { list-style: none; padding: 0; }
+.partners li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+  margin: 0;
+}
+.partners li:last-child { border-bottom: 0; }
+.partners .what { display: block; color: var(--ink-soft); font-size: 0.9375rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  a { transition: color 0.1s ease; }
+}
+
+@media print {
+  body { background: #fff; }
+  .site-nav, .skip { display: none; }
+  .card, .hero { border-color: #999; }
+}
